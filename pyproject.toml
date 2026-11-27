@@ -45,6 +45,12 @@ select = ["E4", "E7", "E9", "F"]
 "scripts/check_apis.py" = ["E402"]
 "mcp_app/server.py" = ["E402"]
 
+[tool.vercel]
+# Vercel Python (FastAPI) runtime entrypoint.
+# The app.py at the repo root is the Streamlit frontend — the FastAPI
+# application lives in backend/main.py and is exposed as backend.main:app.
+entrypoint = "backend.main:app"
+
 [build-system]
 requires = ["poetry-core"]
 build-backend = "poetry.core.masonry.api"
