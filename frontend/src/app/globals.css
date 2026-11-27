@@ -1,0 +1,197 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans:
+    var(--font-inter), "Inter", ui-sans-serif, system-ui, -apple-system,
+    sans-serif;
+  --font-heading:
+    var(--font-plus-jakarta), "Plus Jakarta Sans", "Manrope", ui-sans-serif,
+    system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-surface-raised: var(--surface-raised);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-coral: var(--coral);
+  --color-amber: var(--amber);
+  --color-navy: var(--navy);
+  --color-slate-ink: var(--slate-ink);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+}
+
+/* Ghumakkad Light Mode: Soft Off-white #F8FAFC, White #FFFFFF, Midnight Navy #101C2C, Adventure Orange #FF7A36, Sunset Amber #FFB547, Slate #64748B */
+:root,
+html.light {
+  color-scheme: light;
+  --radius: 0.875rem;
+  --background: #f8fafc;
+  --foreground: #101c2c;
+  --navy: #101c2c;
+  --slate-ink: #64748b;
+  --coral: #ff7a36;
+  --amber: #ffb547;
+  --surface: #f1f5f9;
+  --surface-raised: color-mix(in srgb, #ffb547 16%, #ffffff 84%);
+  --card: #ffffff;
+  --card-foreground: #101c2c;
+  --popover: #ffffff;
+  --popover-foreground: #101c2c;
+  --primary: #c94e14;
+  --primary-foreground: #ffffff;
+  --primary-hover: #ad3f0c;
+  --secondary: color-mix(in srgb, #ff7a36 12%, #f8fafc 88%);
+  --secondary-foreground: #101c2c;
+  --muted: #e2e8f0;
+  --muted-foreground: #475569;
+  --accent: color-mix(in srgb, #ffb547 22%, #ffffff 78%);
+  --accent-foreground: #101c2c;
+  --destructive: #be123c;
+  --success: #0f766e;
+  --warning: #b45309;
+  --border: color-mix(in srgb, #101c2c 13%, transparent);
+  --input: color-mix(in srgb, #101c2c 20%, transparent);
+  --ring: #ff7a36;
+}
+
+/* Ghumakkad Dark Mode: Layered Midnight Navy #101C2C surfaces, Soft Off-white #F8FAFC text, Adventure Orange #FF7A36 actions, Sunset Amber #FFB547 highlights */
+html.dark {
+  color-scheme: dark;
+  --radius: 0.875rem;
+  --background: #101c2c;
+  --foreground: #f8fafc;
+  --navy: #101c2c;
+  --slate-ink: #94a3b8;
+  --coral: #ff7a36;
+  --amber: #ffb547;
+  --surface: #152336;
+  --surface-raised: #1b2e47;
+  --card: #16263b;
+  --card-foreground: #f8fafc;
+  --popover: #16263b;
+  --popover-foreground: #f8fafc;
+  --primary: #ff7a36;
+  --primary-foreground: #101c2c;
+  --primary-hover: #ff945c;
+  --secondary: #1e314b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1b2d45;
+  --muted-foreground: #94a3b8;
+  --accent: #223855;
+  --accent-foreground: #f8fafc;
+  --destructive: #fda4af;
+  --success: #5eead4;
+  --warning: #ffb547;
+  --border: color-mix(in srgb, #f8fafc 14%, transparent);
+  --input: color-mix(in srgb, #f8fafc 22%, transparent);
+  --ring: #ffb547;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    min-height: 100vh;
+    background-image:
+      radial-gradient(
+        ellipse 72% 42% at 10% 0%,
+        color-mix(in srgb, var(--amber) 11%, transparent),
+        transparent 68%
+      ),
+      radial-gradient(
+        ellipse 58% 36% at 92% 6%,
+        color-mix(in srgb, var(--coral) 9%, transparent),
+        transparent 65%
+      );
+    transition:
+      background-color 180ms ease,
+      color 180ms ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: color-mix(in srgb, #ff7a36 30%, transparent);
+    color: inherit;
+  }
+}
+
+@layer components {
+  .section-wrap {
+    @apply mx-auto w-full max-w-[1320px] px-4 sm:px-6 lg:px-8;
+  }
+
+  .field-label {
+    @apply text-foreground/90 mb-1.5 block text-xs font-semibold tracking-wide;
+  }
+
+  /* Placed inside @layer components so Tailwind utility classes (e.g. pl-11, pr-4) never get overridden */
+  .field-shell {
+    @apply border-input bg-card text-foreground focus-visible:border-ring focus-visible:ring-ring/25 w-full min-w-0 rounded-xl border px-3.5 text-sm shadow-xs transition outline-none focus-visible:ring-2;
+  }
+
+  .field-icon-input {
+    @apply border-input bg-card text-foreground focus-visible:border-ring focus-visible:ring-ring/25 w-full min-w-0 rounded-xl border py-2 pr-3.5 pl-11 text-sm shadow-xs transition outline-none focus-visible:ring-2;
+  }
+
+  .field-icon-slot {
+    @apply pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2;
+  }
+
+  .panel-surface {
+    @apply border-border bg-card text-card-foreground rounded-2xl border shadow-xs;
+  }
+
+  .btn-ocean,
+  .btn-adventure {
+    @apply bg-primary text-primary-foreground hover:bg-primary-hover focus-visible:ring-ring/40 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-55;
+  }
+
+  .btn-coral {
+    background-color: var(--coral);
+    color: #101c2c;
+    @apply focus-visible:ring-ring/40 inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition hover:opacity-90 focus-visible:ring-2 focus-visible:outline-none disabled:pointer-events-none disabled:opacity-55;
+  }
+
+  .skip-link {
+    @apply bg-primary text-primary-foreground fixed top-2 left-2 z-50 -translate-y-20 rounded-lg px-3 py-2 text-xs font-semibold transition focus:translate-y-0;
+  }
+}

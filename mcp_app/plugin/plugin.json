@@ -1,0 +1,10 @@
+{
+  "name": "ai-travel-agent",
+  "description": "Northstar Travel Studio MCP App: search flights and hotels, compare options, compute deterministic budgets, discover places, and manage saved trips.",
+  "logo": "assets/logo.svg",
+  "suggestedPrompts": [
+    "Open Travel Studio",
+    "Search flights and 4-star hotels from SFO to JFK departing in 14 days",
+    "Plan a 4-day trip with a deterministic budget breakdown"
+  ]
+}

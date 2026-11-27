@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: poetry
+      - name: Install Poetry
+        run: pipx install poetry
+      - name: Install dependencies
+        run: poetry install --with dev --no-interaction
+      - name: Lint
+        run: poetry run ruff check .
+      - name: Run tests with coverage
+        run: poetry run coverage run --source=app,agents,backend -m unittest discover -s tests
+      - name: Enforce coverage threshold
+        run: poetry run coverage report --fail-under=70
+      - name: Save coverage report
+        if: always()
+        run: poetry run coverage xml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: coverage-report
+          path: coverage.xml

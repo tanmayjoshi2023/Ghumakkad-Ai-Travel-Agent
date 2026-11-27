@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none">
+  <defs>
+    <linearGradient id="gh-icon-grad" x1="32" y1="90" x2="94" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7A36" />
+      <stop offset="100%" stop-color="#FFB547" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="#101C2C" />
+  <circle cx="64" cy="64" r="42" stroke="#FFB547" stroke-opacity="0.3" stroke-width="3" stroke-dasharray="7 7" />
+  <path
+    d="M32 88C36 66 56 59 64 49C71 40 72 28 89 27C88 45 77 56 67 66C57 76 47 85 32 88Z"
+    fill="url(#gh-icon-grad)"
+  />
+  <path
+    d="M42 93C55 96 71 91 81 80C90 71 95 57 93 43"
+    stroke="#F8FAFC"
+    stroke-width="5"
+    stroke-linecap="round"
+  />
+  <circle cx="89" cy="27" r="6.5" fill="#FFFFFF" stroke="#FF7A36" stroke-width="3" />
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Ghumakkad brand emblem light">
+  <defs>
+    <linearGradient id="gh-light-accent" x1="32" y1="90" x2="94" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF7A36" />
+      <stop offset="100%" stop-color="#FFB547" />
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="116" height="116" rx="30" fill="#FFFFFF" stroke="#101C2C" stroke-opacity="0.12" stroke-width="2" />
+  <circle cx="64" cy="64" r="42" stroke="#101C2C" stroke-opacity="0.14" stroke-width="2.5" stroke-dasharray="6 6" />
+  <path
+    d="M32 88C36 66 56 59 64 49C71 40 72 28 89 27C88 45 77 56 67 66C57 76 47 85 32 88Z"
+    fill="url(#gh-light-accent)"
+  />
+  <path
+    d="M42 93C55 96 71 91 81 80C90 71 95 57 93 43"
+    stroke="#101C2C"
+    stroke-width="4.5"
+    stroke-linecap="round"
+  />
+  <circle cx="89" cy="27" r="6" fill="#FFFFFF" stroke="#FF7A36" stroke-width="3" />
+  <circle cx="38" cy="87" r="4.5" fill="#FF7A36" stroke="#101C2C" stroke-width="2.5" />
+</svg>

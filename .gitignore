@@ -1,0 +1,412 @@
+
+# ============================================================
+# GHUMAKKAD AI TRAVEL AGENT - COMPLETE GITIGNORE
+# Python + FastAPI + Next.js + Node.js + PostgreSQL
+# ============================================================
+
+
+# ------------------------------------------------------------
+# 1. ENVIRONMENT VARIABLES & SECRETS
+# ------------------------------------------------------------
+
+# All environment files
+.env
+.env.*
+**/.env
+**/.env.*
+
+# Allow example templates (MUST contain placeholders only)
+!.env.example
+!**/.env.example
+
+# Streamlit secrets
+.streamlit/secrets.toml
+**/.streamlit/secrets.toml
+
+# Private keys and certificates
+*.pem
+*.key
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+
+# Cloud/service account credentials
+service-account*.json
+*service-account*.json
+credentials.json
+secrets.json
+
+
+# ------------------------------------------------------------
+# 2. PYTHON
+# ------------------------------------------------------------
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+
+# Python packaging
+build/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Python installers
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Testing and coverage
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache/
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.pybuilder/
+.hypothesis/
+
+# Python frameworks
+local_settings.py
+instance/
+.webassets-cache/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite3-journal
+db.sqlite3
+db.sqlite3-journal
+
+# Celery
+celerybeat-schedule
+celerybeat.pid
+
+# Jupyter
+.ipynb_checkpoints/
+profile_default/
+ipython_config.py
+
+# Python tools
+.spyderproject
+.spyproject
+.ropeproject
+.pytype/
+cython_debug/
+
+# PyInstaller
+*.manifest
+*.spec
+
+
+# ------------------------------------------------------------
+# 3. NODE.JS / NEXT.JS / FRONTEND
+# ------------------------------------------------------------
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Next.js
+.next/
+**/.next/
+out/
+**/out/
+
+# Build output
+dist/
+build/
+coverage/
+
+# Vite / frontend tools
+.vite/
+.turbo/
+.parcel-cache/
+.svelte-kit/
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Package manager caches
+.npm/
+.pnpm-store/
+.yarn/cache/
+.yarn/unplugged/
+
+# Runtime files
+pids/
+*.pid
+*.seed
+*.pid.lock
+
+# Optional generated files
+*.tsbuildinfo
+next-env.d.ts
+
+# Note: Keep package-lock.json, pnpm-lock.yaml,
+# yarn.lock and bun.lock files tracked.
+
+
+# ------------------------------------------------------------
+# 4. FRONTEND SPECIFIC
+# ------------------------------------------------------------
+
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/dist/
+frontend/build/
+
+mcp_app/ui/node_modules/
+mcp_app/ui/.next/
+mcp_app/ui/dist/
+
+
+# ------------------------------------------------------------
+# 5. BACKEND / FASTAPI / SERVER
+# ------------------------------------------------------------
+
+instance/
+.webassets-cache/
+*.log
+logs/
+log/
+
+# Uvicorn / Gunicorn temporary files
+*.sock
+
+# Runtime and temporary data
+tmp/
+temp/
+.temp/
+.cache/
+
+# Local application data
+mcp_app/data/
+
+# Uploads and generated user data
+uploads/
+user_uploads/
+generated/
+media/
+
+
+# ------------------------------------------------------------
+# 6. DATABASE / POSTGRESQL / MIGRATIONS
+# ------------------------------------------------------------
+
+# Local database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Database dumps and backups
+*.sql.gz
+*.dump
+*.bak
+*.backup
+*.old
+
+# PostgreSQL local runtime files
+postmaster.pid
+postmaster.opts
+
+# IMPORTANT:
+# Do not ignore migration source files.
+# Keep Alembic migrations and schema files tracked.
+
+
+# ------------------------------------------------------------
+# 7. CLOUD / DEPLOYMENT / INFRASTRUCTURE
+# ------------------------------------------------------------
+
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Serverless
+.serverless/
+
+# Vercel
+.vercel/
+
+# Netlify
+.netlify/
+
+# Railway
+.railway/
+
+# Docker local overrides (keep Dockerfile and compose files)
+docker-compose.override.yml
+docker-compose.local.yml
+
+# Kubernetes local secrets
+# Keep deployment manifests, but never commit real secret values.
+
+
+# ------------------------------------------------------------
+# 8. TESTING / AUTOMATION
+# ------------------------------------------------------------
+
+.pytest_cache/
+.tox/
+.nox/
+htmlcov/
+.coverage
+coverage/
+playwright-report/
+test-results/
+.nyc_output/
+
+# Selenium
+geckodriver.log
+chromedriver.log
+
+# Cypress
+cypress/videos/
+cypress/screenshots/
+
+
+# ------------------------------------------------------------
+# 9. IDE / EDITORS
+# ------------------------------------------------------------
+
+# Visual Studio Code
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/launch.json
+!.vscode/tasks.json
+
+# JetBrains
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-workspace
+
+# Cursor
+.cursor/
+
+# Antigravity local settings
+# Review before ignoring any project-specific configuration.
+
+
+# ------------------------------------------------------------
+# 10. OPERATING SYSTEM FILES
+# ------------------------------------------------------------
+
+# Windows
+Thumbs.db
+Thumbs.db:encryptable
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# Linux
+.directory
+.Trash-*
+.nfs*
+
+
+# ------------------------------------------------------------
+# 11. DOCUMENTATION / GENERATED FILES
+# ------------------------------------------------------------
+
+# Sphinx
+docs/_build/
+
+# MkDocs
+/site/
+
+# PyBuilder
+.pybuilder/
+
+# Generated reports
+reports/generated/
+*.generated.*
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+*.bak
+
+
+# ------------------------------------------------------------
+# 12. MISCELLANEOUS
+# ------------------------------------------------------------
+
+# SageMath
+*.sage.py
+
+# PEP 582
+__pypackages__/
+
+# pyenv (uncomment if you want to ignore local Python version)
+# .python-version
+
+# Pipenv / Poetry / PDM lockfiles are intentionally preserved.
+# Keep dependency lockfiles committed for reproducible builds.
+
+# End of Ghumakkad AI Travel Agent .gitignore

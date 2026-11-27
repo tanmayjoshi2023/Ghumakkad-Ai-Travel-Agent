@@ -1,0 +1,298 @@
+{
+  "audit_timestamp": "2026-11-26T20:37:41+05:30",
+  "audit_type": "fresh_controlled_connectivity_and_readiness_audit",
+  "overall_status": "FAIL",
+  "environment": {
+    "operating_system": "Windows 10",
+    "python_version": "3.11.9",
+    "app_env": "development"
+  },
+  "safety": {
+    "application_code_changed": false,
+    "environment_files_changed": false,
+    "database_data_changed": false,
+    "migrations_applied": false,
+    "git_repository_available": false,
+    "emails_sent": false,
+    "bookings_or_payments_made": false,
+    "secret_values_included": false,
+    "credential_exposure_finding": "Credential-like non-placeholder values in .env.example appeared in internal audit tool output. Values are omitted; treat affected credentials as exposed and rotate them through provider dashboards."
+  },
+  "live_request_scope": {
+    "gemini_generation_requests": 1,
+    "gemini_model_metadata_requests": 1,
+    "flight_search_requests": 1,
+    "hotel_search_requests": 1,
+    "geoapify_autocomplete_requests": 1,
+    "geoapify_places_requests": 1,
+    "sendgrid_read_only_endpoints": 2,
+    "sendgrid_read_only_requests": 3,
+    "langsmith_traces": 0,
+    "currency_provider_requests": 0,
+    "email_sends": 0
+  },
+  "integrations": [
+    {
+      "name": "PostgreSQL / Alembic",
+      "status": "WARNING",
+      "configured": true,
+      "test": "Initialize SQLAlchemy engine, execute SELECT 1, inspect pool, Alembic revision, and expected model tables.",
+      "result": "SELECT 1 succeeded; QueuePool initialized with default size 5. Applied revision is behind current head; 14 of 17 model tables exist.",
+      "http_status": null,
+      "response_time_ms": 7547.0,
+      "error_category": "migration_state",
+      "sanitized_error_detail": "Database revision differs from current migration head.",
+      "recommendation": "Review pending migrations and obtain explicit approval before applying them through the normal deployment process.",
+      "database": {
+        "applied_revisions": ["78f4c20e1b9a"],
+        "current_heads": ["c6e8f2a15d90"],
+        "pending_revisions": ["2b7c9e6d4a10", "c6e8f2a15d90"],
+        "migration_metadata_note": "The c6e8f2a15d90 migration file records a Create Date of 2026-11-27, one day after the audit timestamp; no migration was applied.",
+        "expected_model_table_count": 17,
+        "existing_model_table_count": 14,
+        "missing_model_tables": [
+          "exchange_rate_cache",
+          "saved_trip_comparisons",
+          "trip_search_comparisons"
+        ],
+        "unexpected_application_tables": []
+      }
+    },
+    {
+      "name": "Gemini",
+      "status": "FAIL",
+      "configured": true,
+      "model": "gemini-3.6-flash",
+      "test": "Read-only model metadata lookup plus one minimal generation request through the configured Google GenAI client; generation retries disabled.",
+      "endpoint": "GET /v1beta/models/{model}; Google Generative Language generateContent method",
+      "result": "Metadata returned HTTP 200 and listed generateContent as supported; generation returned HTTP 503. Generation response body and internal provider error details were not retained.",
+      "http_status": 503,
+      "response_time_ms": 2110.0,
+      "error_category": "provider_unavailable",
+      "sanitized_error_detail": "Model metadata lookup succeeded in 1625 ms; generation failed with HTTP 503 in 2110 ms. Metadata access does not establish generation availability or quota.",
+      "model_metadata_check": {
+        "status": "PASS",
+        "http_status": 200,
+        "response_time_ms": 1625.0,
+        "supported_actions": [
+          "generateContent",
+          "countTokens",
+          "createCachedContent",
+          "batchGenerateContent"
+        ]
+      },
+      "recommendation": "Check Google AI service status and account quota before retrying one minimal generation request."
+    },
+    {
+      "name": "SerpApi",
+      "status": "PASS",
+      "configured": true,
+      "test": "Aggregate the application flight and hotel searches; no extra provider request.",
+      "endpoint": "GET /search",
+      "result": "Both provider requests returned valid response schemas.",
+      "http_status": null,
+      "response_time_ms": 5844.0,
+      "error_category": null,
+      "recommendation": "No action required. The application adapter does not expose the HTTP response status."
+    },
+    {
+      "name": "Flight search",
+      "status": "PASS",
+      "configured": true,
+      "test": "Minimal Google Flights search through the existing SerpApi adapter.",
+      "endpoint": "GET /search (engine=google_flights)",
+      "result": "Valid response schema with 39 results.",
+      "http_status": null,
+      "response_time_ms": 3140.0,
+      "error_category": null,
+      "recommendation": "No action required."
+    },
+    {
+      "name": "Hotel search",
+      "status": "PASS",
+      "configured": true,
+      "test": "Minimal Google Hotels search through the existing SerpApi adapter.",
+      "endpoint": "GET /search (engine=google_hotels)",
+      "result": "Valid response schema with 18 properties.",
+      "http_status": null,
+      "response_time_ms": 2704.0,
+      "error_category": null,
+      "recommendation": "No action required."
+    },
+    {
+      "name": "Geoapify autocomplete",
+      "status": "FAIL",
+      "configured": true,
+      "test": "One generic London autocomplete query, limit 1, through the application adapter.",
+      "endpoint": "https://api.geoapify.com/v1/geocode/autocomplete",
+      "result": "Provider rejected the configured credential; provider response body was omitted.",
+      "http_status": 401,
+      "response_time_ms": 406.0,
+      "error_category": "authentication",
+      "sanitized_error_detail": "Provider returned HTTP 401; exact provider-side reason was not captured.",
+      "recommendation": "Verify key status, project/API access, and provider-side restrictions. The application variable name and endpoint match the current implementation."
+    },
+    {
+      "name": "Geoapify Places",
+      "status": "FAIL",
+      "configured": true,
+      "test": "One restaurant search with a 500 m radius and one-result limit at synthetic central-London coordinates.",
+      "endpoint": "https://api.geoapify.com/v2/places",
+      "result": "Provider rejected the configured credential; provider response body was omitted.",
+      "http_status": 401,
+      "response_time_ms": 578.0,
+      "error_category": "authentication",
+      "sanitized_error_detail": "Provider returned HTTP 401; exact provider-side reason was not captured.",
+      "recommendation": "Verify key status, project/API access, and provider-side restrictions."
+    },
+    {
+      "name": "SendGrid",
+      "status": "WARNING",
+      "configured": true,
+      "test": "Read-only scopes and verified-sender lookup; no email was sent.",
+      "endpoints": [
+        {
+          "method": "GET",
+          "path": "/v3/scopes",
+          "http_status": 200,
+          "scope_names": [
+            "2fa_required",
+            "mail.send",
+            "sender_verification_eligible"
+          ],
+          "request_count": 2
+        },
+        {
+          "method": "GET",
+          "path": "/v3/verified_senders",
+          "http_status": 403,
+          "request_count": 1
+        }
+      ],
+      "result": "API key authentication succeeded; verified-sender lookup was denied.",
+      "http_status": 403,
+      "response_time_ms": 1672.0,
+      "response_time_note": "Initial scopes plus sender lookup; the additional scopes-only request was not timed.",
+      "error_category": "permission_or_scope",
+      "documentation": "https://www.twilio.com/docs/sendgrid/api-reference/sender-verification/get-all-verified-senders",
+      "sanitized_error_detail": "The endpoint documents API-key authentication and a 403 response; the live response body was omitted, so the exact account-side reason is unknown.",
+      "root_cause": "Unresolved from status alone; account-level eligibility or endpoint access is likely because the key authenticates but sender lookup is denied.",
+      "recommendation": "Confirm SendGrid account eligibility and sender/domain verification in the dashboard or with support."
+    },
+    {
+      "name": "LangSmith",
+      "status": "SKIPPED",
+      "configured": true,
+      "enabled": false,
+      "test": "Tracing configuration inspected; no trace was submitted.",
+      "result": "Tracing is disabled in current configuration.",
+      "http_status": null,
+      "response_time_ms": null,
+      "error_category": null,
+      "recommendation": "No action unless tracing is intentionally enabled."
+    },
+    {
+      "name": "Frankfurter exchange rates",
+      "status": "NOT CONFIGURED",
+      "configured": false,
+      "code_available": true,
+      "test": "Inspect optional exchange-rate provider configuration.",
+      "result": "EXCHANGE_RATE_PROVIDER is not set to frankfurter; no request was made.",
+      "http_status": null,
+      "response_time_ms": null,
+      "error_category": "configuration",
+      "recommendation": "No action unless currency conversion through Frankfurter is intended."
+    },
+    {
+      "name": "Bus inventory",
+      "status": "NOT CONFIGURED",
+      "configured": false,
+      "code_available": true,
+      "test": "Inspect bus search provider wiring.",
+      "result": "No live bus provider is configured or injected; no request was made.",
+      "http_status": null,
+      "response_time_ms": null,
+      "error_category": "configuration",
+      "recommendation": "No action unless a licensed live bus-search provider is selected."
+    },
+    {
+      "name": "MapTiler",
+      "status": "NOT CONFIGURED",
+      "configured": false,
+      "used_by_application": false,
+      "test": "Inspect application source and configuration; no request was made.",
+      "result": "No MapTiler integration is used by the application.",
+      "http_status": null,
+      "response_time_ms": null,
+      "error_category": null,
+      "recommendation": "No action required."
+    }
+  ],
+  "fastapi_health": [
+    {
+      "path": "/health",
+      "http_status": 200,
+      "status": "ok",
+      "secret_value_leak": false
+    },
+    {
+      "path": "/health/live",
+      "http_status": 200,
+      "status": "ok",
+      "secret_value_leak": false
+    },
+    {
+      "path": "/health/ready",
+      "http_status": 503,
+      "status": "not_ready",
+      "secret_value_leak": false,
+      "reason": "Database revision/schema is behind current Alembic head."
+    },
+    {
+      "path": "/health/integrations",
+      "http_status": 200,
+      "status": "configuration_only",
+      "secret_value_leak": false
+    }
+  ],
+  "regression_tests": {
+    "command": "poetry run python -m unittest discover -s tests -v",
+    "passed": 121,
+    "failed": 0,
+    "skipped": 0,
+    "ruff": "PASS",
+    "poetry_lock_validation": "PASS_WITH_EXISTING_METADATA_DEPRECATION_WARNINGS"
+  },
+  "historical_comparison": [
+    {
+      "integration": "PostgreSQL / Alembic",
+      "previous": "PASS at revision 78f4c20e1b9a with 14 model tables",
+      "fresh": "WARNING; revision remains 78f4c20e1b9a, current head is c6e8f2a15d90, and 3 of 17 model tables are missing"
+    },
+    {
+      "integration": "Gemini",
+      "previous": "FAIL, HTTP 503",
+      "fresh": "FAIL, metadata GET HTTP 200 and generateContent supported; generation returned HTTP 503"
+    },
+    {
+      "integration": "Geoapify",
+      "previous": "FAIL, autocomplete HTTP 401",
+      "fresh": "FAIL, autocomplete and Places both HTTP 401"
+    },
+    {
+      "integration": "SendGrid",
+      "previous": "WARNING; scopes HTTP 200 and verified-sender lookup HTTP 403",
+      "fresh": "WARNING; same read-only endpoint statuses"
+    },
+    {
+      "integration": "SerpApi / flights / hotels",
+      "previous": "PASS in earlier audit",
+      "fresh": "PASS; current flight and hotel searches returned valid schemas"
+    },
+    {
+      "integration": "LangSmith",
+      "previous": "SKIPPED because tracing was disabled",
+      "fresh": "SKIPPED; tracing remains disabled"
+    }
+  ]
+}
