@@ -1,3 +1,4 @@
+import re
 from typing import Literal
 
 from urllib.parse import urlsplit
@@ -87,6 +88,45 @@ class Settings(BaseSettings):
     @property
     def allowed_origins(self) -> list[str]:
         return [origin for origin in self.cors_origins.split(",") if origin]
+
+    @property
+    def allowed_origin_regex(self) -> str:
+        return (
+            r"^https://ghumakkad-ai-travel-agent-[a-z0-9-]+"
+            r"\.vercel\.app$"
+        )
+
+    def is_allowed_origin(self, origin: str | None) -> bool:
+        if not origin:
+            return False
+
+        normalized = origin.rstrip("/")
+
+        # Existing explicitly configured origins remain allowed.
+        if normalized in self.allowed_origins:
+            return True
+
+        # Only this project's HTTPS Vercel preview deployments are allowed.
+        try:
+            parsed = urlsplit(normalized)
+            hostname = (parsed.hostname or "").lower()
+
+            return (
+                parsed.scheme == "https"
+                and parsed.username is None
+                and parsed.password is None
+                and parsed.port in (None, 443)
+                and parsed.path == ""
+                and not parsed.query
+                and not parsed.fragment
+                and re.fullmatch(
+                    r"ghumakkad-ai-travel-agent-[a-z0-9-]+\.vercel\.app",
+                    hostname,
+                )
+                is not None
+            )
+        except ValueError:
+            return False
 
     @property
     def database_url_value(self) -> str | None:

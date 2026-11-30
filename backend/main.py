@@ -168,11 +168,11 @@ def create_app(
         else None
     )
     app.state.itinerary_generator = build_itinerary_generator(runtime_settings)
-
     if runtime_settings.allowed_origins:
         app.add_middleware(
             CORSMiddleware,
             allow_origins=runtime_settings.allowed_origins,
+            allow_origin_regex=runtime_settings.allowed_origin_regex,
             allow_credentials=True,
             allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE"],
             allow_headers=["Content-Type", "Idempotency-Key", "X-CSRF-Token"],
@@ -192,6 +192,7 @@ def create_app(
                 "Strict-Transport-Security", "max-age=31536000; includeSubDomains"
             )
         return response
+
     app.include_router(build_auth_router(runtime_settings.api_prefix))
     app.include_router(build_location_router(runtime_settings.api_prefix))
     app.include_router(build_traveller_router(runtime_settings.api_prefix))
@@ -265,36 +266,28 @@ def create_app(
                 ["gemini", "serpapi", "geoapify", "sendgrid"]
             ),
             "integrations": {
-                "database": "configured" if runtime_settings.database_url_value else "not_configured",
+                "database": "configured"
+                if runtime_settings.database_url_value
+                else "not_configured",
                 "gemini": (
                     "configured" if runtime_settings.has_gemini_credentials else "not_configured"
                 ),
                 "serpapi": (
-                    "configured"
-                    if runtime_settings.serpapi_api_key_value
-                    else "not_configured"
+                    "configured" if runtime_settings.serpapi_api_key_value else "not_configured"
                 ),
                 "flight_provider": (
-                    "configured"
-                    if runtime_settings.serpapi_api_key_value
-                    else "not_configured"
+                    "configured" if runtime_settings.serpapi_api_key_value else "not_configured"
                 ),
                 "hotel_provider": (
-                    "configured"
-                    if runtime_settings.serpapi_api_key_value
-                    else "not_configured"
+                    "configured" if runtime_settings.serpapi_api_key_value else "not_configured"
                 ),
                 "geoapify": (
-                    "configured"
-                    if runtime_settings.geoapify_api_key_value
-                    else "not_configured"
+                    "configured" if runtime_settings.geoapify_api_key_value else "not_configured"
                 ),
                 "sendgrid": (
                     "configured"
                     if runtime_settings.sendgrid_api_key_value
-                    and is_valid_email_address(
-                        (runtime_settings.sendgrid_from_email or "").strip()
-                    )
+                    and is_valid_email_address((runtime_settings.sendgrid_from_email or "").strip())
                     else "not_configured"
                 ),
                 "langsmith": (
@@ -313,8 +306,7 @@ def create_app(
         auth_secret = runtime_settings.auth_secret_key_value
         sender = (runtime_settings.sendgrid_from_email or "").strip()
         sendgrid_configured = (
-            runtime_settings.sendgrid_api_key_value is not None
-            and is_valid_email_address(sender)
+            runtime_settings.sendgrid_api_key_value is not None and is_valid_email_address(sender)
         )
         auth_configured = (
             auth_secret is not None
@@ -329,11 +321,7 @@ def create_app(
         }
         recent_statuses = recent_provider_statuses(list(provider_configuration))
         checks = {
-            name: (
-                recent_statuses[name]
-                if configured
-                else "not_configured"
-            )
+            name: (recent_statuses[name] if configured else "not_configured")
             for name, configured in provider_configuration.items()
         }
         database_ready = app.state.database_engine is not None
@@ -358,8 +346,10 @@ def create_app(
                     type(error).__name__,
                 )
                 database_ready = False
-        checks["database"] = "ready" if database_ready else (
-            "not_ready" if app.state.database_engine is not None else "not_configured"
+        checks["database"] = (
+            "ready"
+            if database_ready
+            else ("not_ready" if app.state.database_engine is not None else "not_configured")
         )
         ready = (
             auth_configured

@@ -10,6 +10,7 @@
 # ------------------------------------------------------------
 
 # All environment files
+.env.example
 .env
 .env.*
 **/.env
@@ -412,3 +413,6 @@ __pypackages__/
 # Keep dependency lockfiles committed for reproducible builds.
 
 # End of Ghumakkad AI Travel Agent .gitignore
+
+# Ignore local environment example file
+.env.example

@@ -91,9 +91,11 @@ def get_current_user(
 def require_same_origin(request: Request) -> None:
     origin = request.headers.get("origin")
     settings: Settings = request.app.state.settings
-    if origin is None or origin.rstrip("/") not in settings.allowed_origins:
+
+    if not settings.is_allowed_origin(origin):
         raise HTTPException(
-            status_code=status.HTTP_403_FORBIDDEN, detail="Request origin is not allowed."
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Request origin is not allowed.",
         )
 
 
