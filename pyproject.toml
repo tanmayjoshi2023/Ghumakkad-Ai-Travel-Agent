@@ -1,31 +1,34 @@
 
-[tool.poetry]
+[project]
 name = "ai-travel-agent"
 version = "0.1.1"
 description = ""
-authors = ["Nir Bar"]
-readme = "README.md"
-package-mode = false
+requires-python = ">=3.11,<4.0"
+authors = [
+    { name = "Nir Bar" }
+]
+dependencies = [
+    "python-dotenv>=1.0.1,<2.0.0",
+    "truststore>=0.10.5,<0.11.0",
+    "langchain>=1.0.0,<2.0.0",
+    "langchain-google-genai>=4.5.2,<5.0.0",
+    "langsmith>=0.16.2,<0.17.0",
+    "langgraph>=1.0.0,<2.0.0",
+    "grandalf>=0.8,<0.9",
+    "sendgrid>=6.11.0,<7.0.0",
+    "streamlit>=1.38.0,<2.0.0",
+    "serpapi>=1.3.0,<2.0.0",
+    "fastapi>=0.115.0,<0.116.0",
+    "uvicorn>=0.34.0,<0.35.0",
+    "pydantic-settings>=2.7.1,<3.0.0",
+    "sqlalchemy>=2.0.36,<3.0.0",
+    "alembic>=1.14.0,<2.0.0",
+    "psycopg[binary]>=3.2.3,<4.0.0",
+    "argon2-cffi>=23.1.0,<24.0.0"
+]
 
-[tool.poetry.dependencies]
-python = "^3.11"
-python-dotenv = "^1.0.1"
-truststore = "^0.10.5"
-langchain = "^1.0.0"
-langchain-google-genai = "^4.5.2"
-langsmith = "^0.16.2"
-langgraph = "^1.0.0"
-grandalf = "^0.8"
-sendgrid = "^6.11.0"
-streamlit = "^1.38.0"
-serpapi = "^1.3.0"
-fastapi = "^0.115.0"
-uvicorn = "^0.34.0"
-pydantic-settings = "^2.7.1"
-sqlalchemy = "^2.0.36"
-alembic = "^1.14.0"
-psycopg = { version = "^3.2.3", extras = ["binary"] }
-argon2-cffi = "^23.1.0"
+[tool.poetry]
+package-mode = false
 
 [tool.poetry.group.dev.dependencies]
 coverage = "^7.6.1"
@@ -46,11 +49,8 @@ select = ["E4", "E7", "E9", "F"]
 "mcp_app/server.py" = ["E402"]
 
 [tool.vercel]
-# Vercel Python (FastAPI) runtime entrypoint.
-# The app.py at the repo root is the Streamlit frontend — the FastAPI
-# application lives in backend/main.py and is exposed as backend.main:app.
 entrypoint = "backend.main:app"
 
 [build-system]
-requires = ["poetry-core"]
+requires = ["poetry-core>=2.0.0"]
 build-backend = "poetry.core.masonry.api"
