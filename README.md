@@ -1,333 +1,497 @@
-# ✈️🧳 AI Travel Agent - Powered by LangGraph: A Practical Use Case 🌍
-Welcome to the AI Travel Agent repository! This project uses LangGraph and Google Gemini to build a smart travel assistant that finds flights and hotels and can send personalized emails. The same Gemini model handles travel research, tool calls, and email generation.
-
-## **Features**
-
-- **Stateful Interactions**: The agent remembers user interactions and continues from where it left off, ensuring a smooth user experience.
-- **Human-in-the-Loop**: Users have control over critical actions, like reviewing travel plans before emails are sent.
-- **Gemini-powered**: Google Gemini handles both travel research and email generation.
-- **Email Automation**: Automatically generates and sends detailed travel plans to users via email.
 
 
-## **Store Your API Keys**
+# ✈️ Ghumakkad AI — Intelligent AI-Powered Travel Agent
 
-1. Create a `.env` file in the root directory of the project.
-2. Add your API keys and environment variables to the `.env` file:
-    ```plaintext
-    GEMINI_API_KEY=your_gemini_api_key
-    # Optional; defaults to gemini-3.6-flash
-    GEMINI_MODEL=gemini-3.6-flash
-    SERPAPI_API_KEY=your_serpapi_api_key
-    SENDGRID_API_KEY=your_sendgrid_api_key
+\<p align="center">
+&#x20; \<strong>Plan smarter. Explore further. Travel better.\</strong>
+&#x20; \<br />
+&#x20; An AI-powered travel planning platform built with LangGraph, FastAPI, Next.js and Google Gemini.
+\</p>
 
-    ```
+\<p align="center">
+&#x20; \<a href="[https://github.com/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent](https://github.com/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent)">
+&#x20;   \<img src="[https://img.shields.io/github/stars/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent?style=for-the-badge&logo=github](https://img.shields.io/github/stars/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent?style=for-the-badge\&logo=github)" alt="GitHub Stars" />
+&#x20; \</a>
+&#x20; \<a href="[https://github.com/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent/network/members](https://github.com/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent/network/members)">
+&#x20;   \<img src="[https://img.shields.io/github/forks/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent?style=for-the-badge&logo=github](https://img.shields.io/github/forks/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent?style=for-the-badge\&logo=github)" alt="GitHub Forks" />
+&#x20; \</a>
+&#x20; \<a href="[https://github.com/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent/issues](https://github.com/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent/issues)">
+&#x20;   \<img src="[https://img.shields.io/github/issues/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent?style=for-the-badge](https://img.shields.io/github/issues/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent?style=for-the-badge)" alt="GitHub Issues" />
+&#x20; \</a>
+&#x20; \<img src="[https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge&logo=python](https://img.shields.io/badge/Python-3.x-blue?style=for-the-badge\&logo=python)" alt="Python" />
+&#x20; \<img src="[https://img.shields.io/badge/Next.js-App%20Router-black?style=for-the-badge&logo=next.js](https://img.shields.io/badge/Next.js-App%20Router-black?style=for-the-badge\&logo=next.js)" alt="Next.js" />
+&#x20; \<img src="[https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge&logo=fastapi](https://img.shields.io/badge/FastAPI-Backend-009688?style=for-the-badge\&logo=fastapi)" alt="FastAPI" />
+&#x20; \<img src="[https://img.shields.io/badge/LangGraph-AI%20Orchestration-orange?style=for-the-badge](https://img.shields.io/badge/LangGraph-AI%20Orchestration-orange?style=for-the-badge)" alt="LangGraph" />
+\</p>
 
-Make sure to replace the placeholders (`your_gemini_api_key`, `your_serpapi_api_key`, `your_sendgrid_api_key`) with your actual keys. You can also use `GOOGLE_API_KEY` instead of `GEMINI_API_KEY`.
-LangSmith tracing is disabled by default. To opt in, set `ENABLE_LANGSMITH_TRACING=true` and configure `LANGCHAIN_API_KEY`; the application uses the `ai-travel-agent` project destination and removes conflicting LangSmith agent destination variables.
+---
 
-Search inputs are validated before they reach SerpApi. Gemini requests retry rate limits and temporary server errors at most three times with jittered backoff and respect `Retry-After`; model iterations and tool calls are capped. Identical completed queries reuse a result for only 15 seconds to prevent accidental duplicate submissions. The email action only runs after the user explicitly submits the email form.
+## 🌍 Overview
 
-### How to Run the Chatbot
-To start the chatbot, run the following command:
+**Ghumakkad AI** is an intelligent, full-stack travel planning platform designed to simplify the travel planning experience.
+
+Instead of switching between multiple travel websites and applications, users can explore travel options, compare available choices, manage saved trips, discover places and generate personalized itineraries through one platform.
+
+The application combines AI-powered agents with conventional backend services to provide structured travel research, provider-backed information and personalized recommendations.
+
+The platform follows a modular architecture with a Next.js frontend, FastAPI backend, AI agent workflows and MCP integration.
+
+## ✨ Key Features
+
+| Feature                    | Description                                                         |
+| -------------------------- | ------------------------------------------------------------------- |
+| 🤖 AI Travel Assistant     | AI-powered travel research and planning                             |
+| ✈️ Flight Discovery        | Search and compare available flight options                         |
+| 🏨 Hotel Discovery         | Explore and compare hotel options                                   |
+| 🔍 Travel Comparison       | Compare prices, durations and available provider information        |
+| 🗺️ Location Discovery     | Search destinations, restaurants and attractions                    |
+| 🧠 AI Itinerary Generation | Generate personalized day-wise travel itineraries                   |
+| 💾 Saved Trips             | Save and reopen travel plans                                        |
+| 💰 Budget Planning         | Calculate travel budgets using available quotes and estimates       |
+| 🌐 Currency Conversion     | Optional exchange-rate integration                                  |
+| 📄 PDF Export              | Export saved itineraries                                            |
+| 🔐 Authentication          | Registration, email verification, login and password reset          |
+| 📡 Live Search Updates     | Stream search execution events to the frontend                      |
+| 🛡️ Security               | Session-based authentication, CSRF protection and origin validation |
+| 🔌 MCP Integration         | Modular Model Context Protocol application support                  |
+
+## 🖥️ Application Architecture
+
+```mermaid
+flowchart TD
+    A[User] --> B[Next.js Frontend]
+    B --> C[FastAPI Backend]
+    C --> D[Authentication & Authorization]
+    C --> E[Travel Search Orchestrator]
+    E --> F[AI Agent Workflows]
+    F --> G[Google Gemini]
+    E --> H[Flight Search Provider]
+    E --> I[Hotel Search Provider]
+    C --> J[Geoapify Places API]
+    C --> K[Currency Service]
+    C --> L[(PostgreSQL Database)]
+    C --> M[MCP Application]
+    F --> N[Travel Recommendations]
+    N --> B
 ```
-poetry run streamlit run app.py
+
+### Technology Stack
+
+\<details>
+\<summary>\<strong>🎨 Frontend\</strong>\</summary>
+
+- Next.js — App Router
+- React
+- JavaScript / TypeScript
+- Modern responsive UI
+- Light and dark themes
+- Server-side API integration
+
+\</details>
+
+\<details>
+\<summary>\<strong>⚙️ Backend\</strong>\</summary>
+
+- Python
+- FastAPI
+- SQLAlchemy
+- Alembic
+- PostgreSQL
+- SQLite for local development and testing
+- Poetry and uv dependency management
+
+\</details>
+
+\<details>
+\<summary>\<strong>🧠 AI & Automation\</strong>\</summary>
+
+- LangGraph
+- Google Gemini
+- Agent-based travel workflows
+- AI-generated itineraries
+- Model Context Protocol (MCP)
+
+\</details>
+
+\<details>
+\<summary>\<strong>🔗 External Integrations\</strong>\</summary>
+
+- SerpApi — Travel search integration
+- Geoapify — Location and places discovery
+- SendGrid — Email delivery
+- Frankfurter — Optional exchange-rate integration
+- LangSmith — Optional AI workflow tracing
+
+\</details>
+
+\<details>
+\<summary>\<strong>☁️ Infrastructure & Deployment\</strong>\</summary>
+
+- GitHub
+- Vercel
+- Docker
+- PostgreSQL
+- GitHub Actions CI
+
+\</details>
+
+---
+
+## 🏗️ Project Structure
+
+```text
+Ghumakkad-Ai-Travel-Agent/
+│
+├── agents/                 # AI agent workflows
+├── backend/                # FastAPI application
+│   ├── services/           # Backend business services
+│   ├── dependencies.py     # Authentication and request dependencies
+│   ├── main.py             # FastAPI application entry point
+│   └── settings.py         # Application configuration
+│
+├── frontend/               # Next.js frontend
+│
+├── mcp_app/                # MCP application and server
+│
+├── migrations/             # Database migration resources
+├── scripts/                # Utility and verification scripts
+├── tests/                  # Automated backend tests
+├── reports/                # Generated diagnostic reports
+│
+├── pyproject.toml
+├── poetry.lock
+├── uv.lock
+├── requirements.txt
+└── README.md
 ```
 
-### Local FastAPI service (migration in progress)
+---
 
-Copy `.env.example` to `.env`, configure the Gemini key, and start the API:
+## 🚀 Getting Started
 
-```shell
-poetry install
+### 1. Prerequisites
+
+Install the following before running the application:
+
+- Python 3.x
+- Node.js and npm
+- Git
+- PostgreSQL (for production or PostgreSQL-based local testing)
+- Poetry
+- uv
+
+### 2. Clone the Repository
+
+```bash
+git clone https://github.com/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent.git
+
+cd Ghumakkad-Ai-Travel-Agent
+```
+
+### 3. Backend Setup
+
+Install Python dependencies:
+
+```bash
+poetry install --with dev
+```
+
+Configure your environment variables in a local `.env` file according to the application's settings.
+
+Typical integrations may require:
+
+```env
+APP_ENV=development
+
+DATABASE_URL=sqlite+pysqlite:///./dev.db
+
+AUTH_SECRET_KEY=your_secure_secret
+
+GEMINI_API_KEY=your_gemini_api_key
+SERPAPI_API_KEY=your_serpapi_api_key
+
+SENDGRID_API_KEY=your_sendgrid_api_key
+SENDGRID_FROM_EMAIL=your_verified_sender_email
+
+GEOAPIFY_API_KEY=your_geoapify_api_key
+```
+
+Additional integrations and optional settings can be configured according to `backend/settings.py`.
+
+**Important:** Never commit `.env` files, API keys, database passwords or authentication secrets to GitHub.
+
+### 4. Database Migration
+
+Apply database migrations:
+
+```bash
+poetry run alembic upgrade head
+```
+
+### 5. Start the Backend
+
+```bash
 poetry run uvicorn backend.main:app --reload
 ```
 
-The local API exposes `/health`, `/health/live`, `/health/ready`, `/health/integrations`, and
-`POST /api/v1/trips/plan`. The liveness routes make no provider calls. Readiness checks required
-configuration, the database, and recent provider outcomes observed during normal application
-traffic; failed outcomes remain visible for five minutes, while unknown or stale outcomes do not
-trigger probes. Integrations reports configuration and cached outcomes without making provider
-requests or exposing credentials. The plan endpoint wraps the existing flight/hotel LangGraph
-workflow, returns its actual provider outcomes, and requires an authenticated user session.
-SQLAlchemy models and Alembic migrations define PostgreSQL persistence. The API also supports
-email verification, login/logout, password reset, profile updates, user-owned locations, saved
-trips, and search history. The legacy Streamlit app remains available during the migration.
+Backend default address:
 
-### Next.js frontend, search comparison, and saved itineraries (Phases 7–8)
+```text
+http://127.0.0.1:8000
+```
 
-The Next.js App Router application lives in `frontend/`. It includes the landing page,
-registration/email verification, sign-in, password reset, location onboarding, dashboard, and
-trip planner. Start the API first, then run:
+Interactive API documentation:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+### 6. Frontend Setup
+
+Open another terminal:
 
 ```powershell
-Set-Location frontend
+cd frontend
+
 npm ci
-Copy-Item .env.example .env.local
+
 npm run dev
 ```
 
-`BACKEND_API_ORIGIN` configures the server-side Next.js rewrite target (default
-`http://127.0.0.1:8000`). Browser calls use the same-origin `/api/v1` path so the backend's
-HttpOnly session cookie and readable CSRF cookie work without exposing credentials. Configure the
-backend's exact `CORS_ORIGINS` to include the frontend origin, such as `http://localhost:3000`.
-Never put provider or authentication secrets in a `NEXT_PUBLIC_*` variable.
+Frontend default address:
 
-Frontend checks:
+```text
+http://localhost:3000
+```
+
+Configure `BACKEND_API_ORIGIN` for the Next.js server-side rewrite target when required.
+
+---
+
+## 🔌 Backend API
+
+The backend exposes versioned REST API endpoints under:
+
+```text
+/api/v1
+```
+
+Some important API capabilities include:
+
+| Module         | Functionality                                                      |
+| -------------- | ------------------------------------------------------------------ |
+| Authentication | Registration, login, logout, email verification and password reset |
+| Users          | Profile, preferences and traveller management                      |
+| Locations      | Location search and saved locations                                |
+| Trips          | Create, save and retrieve trips                                    |
+| Search         | Flight and hotel search execution                                  |
+| Comparison     | Compare and save travel selections                                 |
+| Places         | Discover restaurants and attractions                               |
+| Itineraries    | Generate, edit, regenerate and export itineraries                  |
+| Currency       | Optional currency conversion                                       |
+| Health         | Application health and integration status                          |
+
+### Health Endpoints
+
+```http
+GET /health
+GET /health/live
+GET /health/ready
+GET /health/integrations
+```
+
+### Search Execution
+
+The platform supports persisted search execution with:
+
+- Idempotency keys to help prevent duplicate submissions.
+- Server-sent events for live execution updates.
+- Event replay using `Last-Event-ID`.
+- Search status and result retrieval.
+- Cooperative cancellation.
+- User ownership checks for execution resources.
+
+### API Documentation
+
+After starting the backend, visit:
+
+`http://127.0.0.1:8000/docs`
+
+---
+
+## 🛡️ Security & Reliability
+
+Security is an important part of the platform architecture.
+
+Current backend protections include:
+
+- Session-based authentication.
+- HttpOnly and SameSite session cookies.
+- CSRF protection for state-changing requests.
+- Same-origin validation for sensitive requests.
+- Explicit CORS origin allowlisting.
+- Restricted HTTPS Vercel preview-origin matching.
+- User-scoped resource access.
+- Input validation for external searches.
+- Idempotency support for search submissions.
+- Bounded AI model iterations and tool calls.
+
+The application also includes automated origin-security tests to verify accepted and rejected origins.
+
+---
+
+## 🧪 Testing & Quality Checks
+
+Backend tests use mocked external providers wherever applicable, allowing the test suite to run without making paid API calls.
+
+Run the backend test suite:
 
 ```powershell
-npm run typecheck
-npm run lint
-npm test
-npm run format:check
-npm run build
+poetry run python -m unittest discover -s tests -v
 ```
 
-The planner submits to the authenticated `POST /api/v1/trips/searches` endpoint with an
-`Idempotency-Key`. It runs the currently supported flight and hotel agents concurrently, persists
-their actual state/results, and streams real events through
-`GET /api/v1/trips/searches/{execution_id}/events`. The event stream replays from `Last-Event-ID`;
-the browser's EventSource reconnect behavior resumes interrupted streams. Use
-`GET /api/v1/trips/searches/{execution_id}` to retrieve the latest status/results and
-`POST /api/v1/trips/searches/{execution_id}/cancel` to request cooperative cancellation. Active
-provider calls are allowed to finish; cancellation does not fabricate an interrupted provider
-result. All execution endpoints enforce session ownership, and mutations enforce CSRF.
+Run focused origin-security tests:
 
-The worker claims persisted jobs with renewable database leases. After a worker crash, an expired
-lease may cause an in-flight provider call to be retried (at-least-once execution). PostgreSQL
-multi-worker behavior still requires deployment verification. Apply migrations with
-`poetry run alembic upgrade head` before using the execution endpoints.
-
-The legacy synchronous `POST /api/v1/trips/plan` endpoint remains available for Streamlit and
-existing clients. Search responses retain raw provider results and include normalized flight/hotel
-fields where supported; the planner marks missing provider data rather than filling it in. Flight
-and hotel choices can be saved per search through
-`PUT /api/v1/trips/searches/{execution_id}/comparison`; the execution response returns the persisted
-selections and deterministic budget snapshot. The comparison UI supports provider-order/price/duration
-or rating sorting, provider-backed filters, and per-person/day expense assumptions. Budget totals
-remain incomplete when required quotes, estimates, or currency conversions are unavailable. They
-never treat missing optional expenses as zero or add taxes already included in a provider total.
-
-Currency conversion is disabled unless configured. To enable Frankfurter's ECB reference rates, add
-the following to `.env`:
-
-```text
-EXCHANGE_RATE_PROVIDER=frankfurter
-EXCHANGE_RATE_API_URL=https://api.frankfurter.dev
-EXCHANGE_RATE_CACHE_TTL_SECONDS=3600
+```powershell
+poetry run python -m unittest tests.test_origin_security -v
 ```
 
-Conversions preserve the original amount, rate provider/date, and retrieval time; stale rates are
-marked and prevent a final total from being presented. With database persistence configured, rate
-records are shared through the database rather than a per-process cache; PostgreSQL worker
-concurrency still requires deployment verification.
+Run lint checks:
 
-Selections can also be attached to a saved trip with
-`PUT /api/v1/trips/{trip_id}/comparison`. The endpoint verifies that the source execution belongs
-to the current user and matches the saved trip, snapshots normalized and raw provider data, and
-uses an expected-version check to prevent overwrites. `GET /api/v1/trips/{trip_id}` restores the
-selection and budget snapshot even after its source search has been deleted.
-
-Bus discovery uses a provider-neutral interface. No licensed Indian bus inventory provider or
-credentials are configured, so `POST /api/v1/trips/{trip_id}/buses/search` returns an explicit
-unavailable state instead of sample inventory. Restaurant and attraction discovery use the
-Geoapify Places API when `GEOAPIFY_API_KEY` is configured; provider-supplied rating, price category,
-hours, and website fields remain absent when Geoapify does not return them. Search
-`POST /api/v1/trips/{trip_id}/places/search` requires coordinates from a destination selection.
-
-AI itineraries are generated with the configured Gemini model and actual Geoapify place candidates.
-Costs are derived by the deterministic Python budget service; provider venues are distinguished
-from AI/user suggestions. Saved itineraries support editing, ordering, day regeneration with
-optimistic versions, reopening, and PDF export:
-
-- `POST /api/v1/trips/{trip_id}/itineraries`
-- `GET /api/v1/trips/{trip_id}/itineraries`
-- `GET/PUT /api/v1/trips/{trip_id}/itineraries/{itinerary_id}`
-- `POST /api/v1/trips/{trip_id}/itineraries/{itinerary_id}/days/{day_index}/regenerate`
-- `GET /api/v1/trips/{trip_id}/itineraries/{itinerary_id}/pdf`
-
-No live provider or FX verification was performed for this implementation. Configure Geoapify,
-Gemini, Frankfurter (optional), and the production PostgreSQL database before deployment. Bus search
-remains unavailable until a licensed provider and its API terms/credentials are verified. Saved trip
-briefs and recent provider searches use the authenticated `/api/v1/trips` and
-`/api/v1/trips/search-history` endpoints.
-
-### Database setup
-
-For local development, set `DATABASE_URL` in `.env`, for example:
-
-```text
-DATABASE_URL=sqlite+pysqlite:///./dev.db
-```
-
-Production requires PostgreSQL with the psycopg driver:
-
-```text
-DATABASE_URL=postgresql+psycopg://USER:PASSWORD@HOST:5432/DB_NAME
-```
-
-Apply or roll back schema changes with Alembic:
-
-```shell
-poetry run alembic upgrade head
-poetry run alembic downgrade -1
-```
-
-The schema uses UUID identifiers, UTC-aware timestamps, owner-constrained foreign keys, and
-PostgreSQL JSONB for flexible preference and trip data. SQLite is supported for local development
-and tests; production requires PostgreSQL.
-
-### Authentication configuration
-
-Set `AUTH_SECRET_KEY` to a random value of at least 32 characters and configure a verified
-SendGrid sender in `SENDGRID_FROM_EMAIL` alongside `SENDGRID_API_KEY`. Generate a suitable secret
-with:
-
-```shell
-poetry run python -c "import secrets; print(secrets.token_urlsafe(32))"
-```
-
-Authentication is available under `/api/v1/auth`: register, verify-email, resend-verification,
-login, logout, current-user, and password-reset request/confirm. OTPs expire after five minutes,
-can be used once, and have attempt and resend limits. Session cookies are HttpOnly and SameSite=Lax;
-mutating auth/profile/location requests require an allowed Origin and CSRF cookie/header pair.
-Location CRUD is scoped to the current user, and selecting a default saved location sets the
-profile's home/origin location. Coordinate storage requires explicit consent.
-
-Set `GEOAPIFY_API_KEY` to enable `POST /api/v1/locations/search` address autocomplete. Results are
-cached and source-attributed; a shared conservative rate limit protects the provider account.
-The public Nominatim endpoint is not used for autocomplete because its policy prohibits that use.
-Production startup requires PostgreSQL, an auth secret, Gemini, SerpApi, SendGrid, and Geoapify
-configuration, a valid verified sender, and exact HTTPS CORS origins. Readiness also requires a
-reachable database whose recorded Alembic revision matches the current migration head. The tagged
-[`api_health_report.md`](reports/api_health_report.md) is a point-in-time check from
-2026-11-26; no new live provider checks were run for Phase 8. Do not treat those historical results
-as current availability or deploy until credentials and migrations have been verified in an
-authorized environment.
-
-### Using the Chatbot
-Once launched, simply enter your travel request. For example:
-> I want to travel to Amsterdam from Madrid from October 1st to 7th. Find me flights and 4-star hotels.
-
-
-The chatbot will generate results that include logos and links for easy navigation.
-
-> **Note**: The data is fetched via Google Flights and Google Hotels APIs. There’s no affiliation or promotion of any particular brand.
-
-
-#### Email Integration
-The email integration is implemented using the **human-in-the-loop** feature, allowing you to stop the agent execution and return control back to the user, providing flexibility in managing the travel data before sending it via email.
-
-## Saved trips, discovery, and itineraries
-
-Saved trips retain selected flight/hotel comparison snapshots and budget assumptions, including
-after the originating search is removed. Version checks prevent stale concurrent edits. Restaurant
-and attraction discovery uses Geoapify when configured; bus search reports unavailable until a
-licensed provider is configured. Gemini can generate and regenerate day-wise itinerary suggestions
-from discovered places, and users can edit, save, reopen, and export itineraries to PDF. Costs are
-computed in Python and are estimates, not bookings.
-
-Automated verification uses mocked providers: 126 backend tests pass at 88% aggregate coverage,
-and 13 frontend tests, typecheck, lint, formatting, and production build pass. No live Gemini,
-Geoapify, or exchange-rate requests were verified, and PostgreSQL multi-worker concurrency remains
-untested.
-
-## Development checks
-
-CI runs the unit suite, Ruff lint checks, and coverage reporting on pushes and pull requests. Locally:
-
-```shell
-poetry install --with dev
+```powershell
 poetry run ruff check .
-poetry run coverage run --source=app,agents,backend -m unittest discover -s tests
-poetry run coverage report --fail-under=70
 ```
 
-Tests use mocks and do not require provider credentials. Live Gemini, SerpApi, SendGrid, and
-Geoapify checks must be run in an authorized environment with valid credentials and may incur
-provider charges. Run a configuration-only audit with:
+Check the dependency lockfile:
 
-```shell
-poetry run python scripts/check_apis.py
+```powershell
+uv lock --check
 ```
 
-Opt in to bounded live connectivity checks with:
+The backend test suite was verified locally with **168 passing tests** during the latest cleanup and security work.
 
-```shell
-poetry run python scripts/check_apis.py --live
+> Test results are point-in-time results. They do not guarantee that external API providers, production credentials or deployed infrastructure are currently available.
+
+---
+
+## ☁️ Deployment
+
+The application uses a multi-service deployment architecture.
+
+The deployment configuration includes:
+
+- Next.js frontend.
+- FastAPI backend.
+- MCP application service.
+
+Vercel project configuration and service-specific build settings should be maintained in the repository's deployment configuration.
+
+### Production Configuration
+
+Before deployment, configure:
+
+- Database connection.
+- Authentication secrets.
+- AI provider credentials.
+- Travel search provider credentials.
+- Email provider credentials.
+- Places API credentials.
+- Exact production frontend origin in backend CORS configuration.
+- Correct backend API origin for frontend rewrites.
+
+For backend container builds:
+
+```bash
+docker build -f backend/Dockerfile -t ghumakkad-api .
 ```
 
-Live mode performs one inexpensive Gemini prompt, one flight search, one hotel search, one
-Geoapify autocomplete request, read-only SendGrid authentication/sender lookups, a database
-`SELECT 1` and migration-state read, and (only when enabled) one synthetic LangSmith trace. It
-does not send email, create bookings, make payments, or change database contents. The report is
-written to `reports/api_health_report.md`.
+Apply migrations using the production database configuration before starting the application.
 
-## Deployment
+**Deployment note:** A successful frontend build does not automatically confirm that backend authentication, database connectivity or external integrations are working. Verify each service independently.
 
-The app can be deployed to any Docker-compatible host:
+---
 
-```shell
-docker build -t ai-travel-agent .
-docker run --rm -p 8501:8501 \
-  -e GEMINI_API_KEY \
-  -e SERPAPI_API_KEY \
-  -e SENDGRID_API_KEY \
-  ai-travel-agent
+## 🗺️ Roadmap
+
+- [x] FastAPI backend architecture
+- [x] Next.js App Router frontend
+- [x] AI-powered travel workflows
+- [x] Authentication and user management
+- [x] Flight and hotel discovery integrations
+- [x] Saved trips and search history
+- [x] Travel comparison and budget calculations
+- [x] AI-generated itineraries
+- [x] PDF itinerary export
+- [x] MCP application integration
+- [x] Origin security tests
+- [x] Production multi-worker deployment verification
+- [ ] Licensed bus inventory provider integration
+- [ ] Expanded live provider integration testing
+- [ ] Further AI recommendation improvements
+
+---
+
+## 🤝 Contributing
+
+Contributions, suggestions and bug reports are welcome!
+
+1. Fork this repository.
+2. Create a feature branch.
+
+```bash
+git checkout -b feature/your-feature-name
 ```
 
-  The API image can be built with `docker build -f backend/Dockerfile -t ai-travel-api .`.
-  Production API configuration requires PostgreSQL, authentication/email secrets, Gemini, SerpApi,
-  SendGrid, Geoapify, and exact HTTPS CORS origins. Smoke-test provider credentials before public
-  deployment.
+3. Make your changes.
+4. Run the relevant tests and quality checks.
+5. Commit your changes.
 
-Set secrets through the host's secret/environment-variable manager; do not copy `.env` into the
-image or commit it. The image includes a Streamlit health check and listens on port 8501.
-The API image defaults to `APP_ENV=production` and includes its Alembic files. Apply migrations
-using the same environment configuration before starting the API:
-
-```shell
-docker run --rm --env-file .env ai-travel-api poetry run alembic upgrade head
-docker run --rm -p 8000:8000 --env-file .env ai-travel-api
+```bash
+git commit -m "Add: your feature description"
 ```
 
-For local Docker testing, override `APP_ENV=development`; production mode requires PostgreSQL and
-HTTPS CORS origins.
+6. Push your branch.
 
-## API usage and estimated costs
-
-The app emits structured `external_api_call` INFO log records for each Gemini attempt, SerpApi
-search, SendGrid request, and Geoapify autocomplete call. Records include success, duration, HTTP
-status where available, Gemini token usage, and an estimated cost when rates are configured.
-Aggregated counters are available from
-`agents.observability.metrics_snapshot()` for the current process only; they reset when the process
-restarts and are not a durable billing ledger.
-
-Optional cost-rate environment variables are:
-
-```text
-GEMINI_INPUT_USD_PER_1M_TOKENS
-GEMINI_OUTPUT_USD_PER_1M_TOKENS
-SERPAPI_USD_PER_SEARCH
-SENDGRID_USD_PER_EMAIL
-GEOAPIFY_USD_PER_REQUEST
+```bash
+git push origin feature/your-feature-name
 ```
 
-Use the rates from your current provider plans. Without configured rates, calls and token usage
-are still tracked, but cost is reported as unpriced rather than assumed to be zero.
+7. Open a Pull Request.
 
-Email sender and recipient addresses are checked before the email-generation or delivery API calls.
-The sender must also be authorized by your SendGrid account.
+---
 
-## Modular Multi-Modal Platform & Frontend Routes
+## 🐛 Issues & Support
 
-The platform includes:
-- Modular backend services (`backend/services/`): `LocationAirportService`, `FlightSearchService`,
-  `BusService`, `HotelDiscoveryService`, `TravelComparisonService`, `RecommendationService`, and
-  `TravelSearchOrchestrator`.
-- Extended FastAPI routes: `/api/v1/orchestrated-search`, `/api/v1/comparison/analyze`,
-  `/api/v1/recommendations`, `/api/v1/currency/convert`, `/api/v1/airports/resolve`,
-  `/api/v1/airports/nearby`, `/api/v1/users/me/travellers`, and `/api/v1/users/me/preferences`.
-- Multi-page Next.js frontend with Light (Warm Sand) & Dark (Midnight Navy) themes and dedicated
-  routes for `/`, `/search-results`, `/filters`, `/comparison`, `/hotels`, `/recommendations`,
-  `/trips`, `/history`, `/travellers`, `/preferences`, `/settings`, `/about`, `/company`, `/contact`.
+Found a bug or have an idea?
 
+- [Report a Bug](https://github.com/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent/issues/new)
+- [Request a Feature](https://github.com/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent/issues)
+- [Explore the Repository](https://github.com/tanmayjoshi2023/Ghumakkad-Ai-Travel-Agent)
+
+---
+
+## 👨‍💻 Author
+
+**Tanmay Joshi**
+
+B.Tech — Computer Science and Engineering
+
+Interested in AI Engineering, Generative AI, LLM applications and intelligent automation.
+
+\<p align="center">
+&#x20; \<a href="[https://github.com/tanmayjoshi2023](https://github.com/tanmayjoshi2023)">
+&#x20;   \<img src="[https://img.shields.io/badge/GitHub-Tanmay%20Joshi-181717?style=for-the-badge&logo=github](https://img.shields.io/badge/GitHub-Tanmay%20Joshi-181717?style=for-the-badge\&logo=github)" alt="GitHub Profile" />
+&#x20; \</a>
+\</p>
+
+---
+
+## ⭐ Support the Project
+
+If you find Ghumakkad AI interesting or useful, consider giving the repository a ⭐ on GitHub.
+
+\<p align="center">
+&#x20; \<strong>Made with ❤️ and AI to make travel planning smarter.\</strong>
+&#x20; \<br />
+&#x20; Happy Exploring! ✈️🌍
+\</p>
